@@ -49,7 +49,7 @@
 
         <!-- GIF -->
         <img
-          src="/assets/fubuki.gif"
+          src="/assets/gifs/fubuki.gif"
           alt="Shirakami Fubuki"
           class="relative w-72 sm:w-80 md:w-full max-w-sm rounded-2xl border border-fubuki-border shadow-2xl object-cover"
         />
@@ -88,7 +88,7 @@
           class="absolute -inset-1 bg-linear-to-r from-fubuki-blue to-cyan-500 rounded-2xl blur-lg opacity-25 group-hover:opacity-40 transition duration-500"
         ></div>
         <img
-          src="/assets/idea.gif"
+          src="/assets/gifs/idea.gif"
           alt="Fubuki Interactive"
           class="relative w-full rounded-xl border border-fubuki-border shadow-xl object-cover"
         />

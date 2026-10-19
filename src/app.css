@@ -16,14 +16,36 @@
   --color-fubuki-muted: #94a3b8;
 }
 
+/* Custom scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-fubuki-blue-hover) var(--color-fubuki-bg);
 }
 
+/* Custom elements & cursor default */
+html,
 body {
+  cursor:
+    url("/assets/cursors/default.svg") 5 5,
+    auto;
   background-color: var(--color-fubuki-bg);
   color: var(--color-fubuki-text);
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+/* Custom cursor pointer */
+a,
+button,
+input,
+select,
+textarea,
+[role="button"],
+.cursor-pointer,
+a *,
+button *,
+[role="button"] * {
+  cursor:
+    url("/assets/cursors/pointer.svg") 18 11,
+    pointer !important;
 }

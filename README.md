@@ -25,3 +25,8 @@ A web application built to introduce the Shirakami Fubuki Discord Bot to server 
 | 🧩 **Frameworks**           | `Svelte`, `Tailwind CSS`             |
 | ⚛️ **Libraries**            | `svelte-spa-router`, `Lucide Svelte` |
 | 🚀 **Deployment**           | `Cloudflare Pages`                   |
+
+---
+
+> [!IMPORTANT]
+> This project is an independent, fan-made creation and is not officially affiliated with, endorsed by, or sponsored by COVER Corp., Hololive Production, or Discord Inc. All character designs, names, and intellectual property associated with Shirakami Fubuki are the property of COVER Corp. © COVER Corp. All rights reserved.
