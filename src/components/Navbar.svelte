@@ -1,20 +1,13 @@
 <script lang="ts">
-  import { readable } from "svelte/store";
+  import { slide } from "svelte/transition";
+  import { cubicInOut } from "svelte/easing";
   import { link } from "svelte-spa-router";
   import { Menu, X, ExternalLink } from "lucide-svelte";
+  import { currentPath } from "../lib/store";
   import { APP_CONFIG } from "../lib/config";
   import { NAV_LINKS } from "../lib/routes";
 
   let isMobileMenuOpen = false;
-
-  const currentPath = readable(
-    window.location.hash.replace(/^#/, "") || "/",
-    (set) => {
-      const update = () => set(window.location.hash.replace(/^#/, "") || "/");
-      window.addEventListener("hashchange", update);
-      return () => window.removeEventListener("hashchange", update);
-    },
-  );
 
   function toggleMenu() {
     isMobileMenuOpen = !isMobileMenuOpen;
@@ -78,7 +71,8 @@
   <!-- Mobile menu -->
   {#if isMobileMenuOpen}
     <div
-      class="md:hidden fixed inset-x-0 top-16 bg-fubuki-card/95 backdrop-blur-xl border-b border-fubuki-border p-6 shadow-2xl z-50 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200"
+      transition:slide={{ duration: 250, easing: cubicInOut }}
+      class="md:hidden fixed inset-x-0 top-16 bg-fubuki-card/95 backdrop-blur-xl border-b border-fubuki-border p-6 shadow-2xl z-50 flex flex-col gap-4"
     >
       {#each NAV_LINKS as nav}
         <a
