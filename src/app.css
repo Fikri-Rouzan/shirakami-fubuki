@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", sans-serif;
+    --font-sans: "M PLUS Rounded 1c", sans-serif;
 
-  /* Custom palette */
-  --color-fubuki-bg: #0b101d;
-  --color-fubuki-card: #131b2e;
-  --color-fubuki-card-hover: #1c273e;
-  --color-fubuki-border: #1e293b;
-  --color-fubuki-blue: #38bdf8;
-  --color-fubuki-blue-hover: #0284c7;
-  --color-fubuki-gold: #facc15;
-  --color-fubuki-green: #4ade80;
-  --color-fubuki-text: #f8fafc;
-  --color-fubuki-muted: #94a3b8;
+    /* Custom palette */
+    --color-fubuki-bg: #0b101d;
+    --color-fubuki-card: #131b2e;
+    --color-fubuki-card-hover: #1c273e;
+    --color-fubuki-border: #1e293b;
+    --color-fubuki-blue: #38bdf8;
+    --color-fubuki-blue-hover: #0284c7;
+    --color-fubuki-gold: #facc15;
+    --color-fubuki-green: #4ade80;
+    --color-fubuki-text: #f8fafc;
+    --color-fubuki-muted: #94a3b8;
 }
 
 /* Custom scrollbar */
 * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-fubuki-blue-hover) var(--color-fubuki-bg);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-fubuki-blue-hover) var(--color-fubuki-bg);
 }
 
 /* Custom elements & cursor default */
 html,
 body {
-  cursor:
-    url("/assets/cursors/default.svg") 5 5,
-    auto;
-  background-color: var(--color-fubuki-bg);
-  color: var(--color-fubuki-text);
-  font-family: var(--font-sans);
-  overflow-x: clip;
+    cursor:
+        url("/assets/cursors/default.svg") 5 5,
+        auto;
+    background-color: var(--color-fubuki-bg);
+    color: var(--color-fubuki-text);
+    font-family: var(--font-sans);
+    overflow-x: clip;
 }
 
 /* Custom cursor pointer */
@@ -45,7 +45,7 @@ textarea,
 a *,
 button *,
 [role="button"] * {
-  cursor:
-    url("/assets/cursors/pointer.svg") 18 11,
-    pointer !important;
+    cursor:
+        url("/assets/cursors/pointer.svg") 18 11,
+        pointer !important;
 }
