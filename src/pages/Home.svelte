@@ -5,123 +5,127 @@
     import { FEATURES, COMMANDS } from "../lib/data";
 </script>
 
-<div class="space-y-20 py-12">
-    <!-- Hero section -->
-    <section class="grid md:grid-cols-2 gap-12 items-center py-6">
-        <!-- Text & CTA -->
-        <div class="space-y-6 text-center md:text-left">
+<div class="space-y-20 py-12 sm:space-y-36 sm:py-20">
+    <section
+        class="grid items-center gap-10 py-3 sm:gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16"
+    >
+        <div class="space-y-6 text-center md:text-left lg:space-y-7">
             <h1
-                class="text-4xl sm:text-5xl font-extrabold text-fubuki-text tracking-tight leading-tight"
+                class="mx-auto min-w-0 max-w-[15ch] break-words text-balance text-3xl font-extrabold leading-tight tracking-tight text-fubuki-text sm:text-4xl md:mx-0 lg:text-5xl"
             >
-                Bring Shirakami Fubuki to Your Community
+                Fubuki joins your Discord server
             </h1>
 
-            <p class="text-fubuki-muted text-base sm:text-lg leading-relaxed">
+            <p
+                class="mx-auto max-w-[50ch] text-pretty text-base leading-relaxed text-fubuki-muted md:mx-0 sm:text-lg"
+            >
                 {APP_CONFIG.description}
             </p>
 
             <div
-                class="flex flex-wrap justify-center md:justify-start gap-4 pt-2"
+                class="flex flex-col items-stretch justify-center gap-4 pt-2 sm:flex-row sm:flex-wrap sm:items-center md:justify-start"
             >
                 <a
                     href={APP_CONFIG.discordInviteUrl}
-                    class="bg-fubuki-blue hover:bg-fubuki-blue-hover text-fubuki-bg font-bold px-6 py-3 rounded-xl transition-all shadow-lg shadow-fubuki-blue/20 inline-flex items-center gap-2"
+                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-fubuki-gold px-5 py-3 font-bold text-fubuki-bg transition-[filter,transform] duration-200 hover:brightness-95 active:translate-y-px focus-visible:ring-2 focus-visible:ring-fubuki-gold motion-reduce:transition-none"
                 >
                     <span>Add to Discord</span>
-                    <ExternalLink size={18} />
+                    <ExternalLink size={18} aria-hidden="true" />
                 </a>
                 <a
                     href="/terms-of-service"
                     use:link
-                    class="bg-fubuki-card hover:bg-fubuki-card-hover text-fubuki-text font-semibold px-6 py-3 rounded-xl transition-all border border-fubuki-border inline-flex items-center gap-2"
+                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-fubuki-border px-5 py-3 font-semibold text-fubuki-text transition-colors duration-200 hover:border-fubuki-gold hover:text-fubuki-gold focus-visible:ring-2 focus-visible:ring-fubuki-gold motion-reduce:transition-none sm:justify-start"
                 >
-                    <FileText size={18} />
+                    <FileText size={18} aria-hidden="true" />
                     <span>View Terms of Service</span>
                 </a>
             </div>
         </div>
 
-        <!-- Fubuki GIF -->
-        <div class="flex justify-center">
-            <div class="relative group">
-                <!-- Glow effect -->
-                <div
-                    class="absolute -inset-1 bg-linear-to-r from-fubuki-blue to-cyan-500 rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition duration-500"
-                ></div>
-
-                <!-- GIF -->
-                <img
-                    src="/assets/gifs/fubuki.gif"
-                    alt="Shirakami Fubuki"
-                    class="relative w-72 sm:w-80 md:w-full max-w-sm rounded-2xl border border-fubuki-border shadow-2xl object-cover"
-                />
-            </div>
+        <div class="flex justify-center md:justify-end">
+            <img
+                src="/assets/gifs/fubuki.gif"
+                alt="Shirakami Fubuki"
+                width="498"
+                height="363"
+                fetchpriority="high"
+                class="h-auto w-56 rounded-3xl border border-fubuki-border object-cover sm:w-64 md:w-full md:max-w-sm"
+            />
         </div>
     </section>
 
-    <!-- Feature grid -->
-    <section class="grid md:grid-cols-3 gap-6">
+    <section class="grid gap-0 sm:grid-cols-3">
         {#each FEATURES as feature}
-            <div
-                class="bg-fubuki-card/60 border border-fubuki-border p-6 rounded-2xl space-y-3"
+            <article
+                class="border-t border-fubuki-border py-7 sm:border-l sm:border-t-0 sm:px-6 sm:py-0 first:sm:border-l-0 first:sm:pl-0 last:sm:pr-0"
             >
-                <div
-                    class="p-2.5 w-fit rounded-lg bg-fubuki-border {feature.colorClass}"
+                <h2
+                    class="mb-4 flex items-start gap-3 text-lg font-bold text-fubuki-text"
                 >
-                    <svelte:component this={feature.icon} size={22} />
-                </div>
-                <h3 class="text-lg font-bold text-fubuki-text">
-                    {feature.title}
-                </h3>
-                <p class="text-fubuki-muted text-sm leading-relaxed">
+                    <svelte:component
+                        this={feature.icon}
+                        size={20}
+                        aria-hidden="true"
+                        class="mt-0.5 shrink-0 text-fubuki-gold"
+                    />
+                    <span>{feature.title}</span>
+                </h2>
+                <p class="text-base leading-relaxed text-fubuki-muted">
                     {feature.description}
                 </p>
-            </div>
+            </article>
         {/each}
     </section>
 
-    <!-- Commands showcase -->
     <section
-        class="bg-fubuki-card/40 border border-fubuki-border rounded-2xl p-6 sm:p-8 grid md:grid-cols-12 gap-8 items-center"
+        class="grid items-center gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16"
     >
-        <!-- Fubuki GIF -->
-        <div class="md:col-span-5 flex justify-center">
-            <div class="relative group w-full max-w-xs">
-                <!-- Glow effect -->
-                <div
-                    class="absolute -inset-1 bg-linear-to-r from-fubuki-blue to-cyan-500 rounded-2xl blur-lg opacity-25 group-hover:opacity-40 transition duration-500"
-                ></div>
-                <img
-                    src="/assets/gifs/idea.gif"
-                    alt="Fubuki Interactive"
-                    class="relative w-full rounded-xl border border-fubuki-border shadow-xl object-cover"
-                />
-            </div>
+        <div class="flex justify-center md:justify-start">
+            <img
+                src="/assets/gifs/idea.gif"
+                alt="Fubuki Interactive"
+                width="498"
+                height="498"
+                loading="lazy"
+                class="aspect-square h-auto w-56 rounded-3xl border border-fubuki-border object-cover sm:w-64 md:w-full md:max-w-xs"
+            />
         </div>
 
-        <!-- Command list -->
-        <div class="md:col-span-7 space-y-6">
+        <div class="min-w-0 space-y-6 sm:space-y-8">
             <div class="flex items-center gap-3">
-                <Terminal class="text-fubuki-blue" size={22} />
-                <h2 class="text-xl font-bold text-fubuki-text">
+                <Terminal
+                    class="shrink-0 text-fubuki-gold"
+                    size={22}
+                    aria-hidden="true"
+                />
+                <h2
+                    class="min-w-0 break-words text-2xl font-bold text-fubuki-text sm:text-3xl"
+                >
                     Available Commands
                 </h2>
             </div>
 
-            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <ul
+                class="divide-y divide-fubuki-border border-y border-fubuki-border"
+            >
                 {#each COMMANDS as cmd}
-                    <div
-                        class="bg-fubuki-bg p-4 rounded-xl border border-fubuki-border"
+                    <li
+                        class="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                     >
-                        <code class="text-fubuki-blue font-mono font-bold">
+                        <code
+                            class="shrink-0 font-mono text-sm font-bold text-fubuki-gold"
+                        >
                             {cmd.name}
                         </code>
-                        <p class="text-fubuki-muted text-xs mt-1">
+                        <p
+                            class="text-sm leading-relaxed text-fubuki-muted sm:max-w-[38ch] sm:text-right"
+                        >
                             {cmd.description}
                         </p>
-                    </div>
+                    </li>
                 {/each}
-            </div>
+            </ul>
         </div>
     </section>
 </div>

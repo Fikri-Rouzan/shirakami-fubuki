@@ -1,6 +1,4 @@
 <script lang="ts">
-    import { fade } from "svelte/transition";
-    import { cubicInOut } from "svelte/easing";
     import Router from "svelte-spa-router";
     import { currentPath } from "./lib/store";
     import { routes } from "./lib/routes";
@@ -9,30 +7,24 @@
 </script>
 
 <div
-    class="relative min-h-screen bg-fubuki-bg text-fubuki-text flex flex-col font-sans selection:bg-fubuki-blue selection:text-fubuki-bg"
+    class="flex min-h-screen flex-col bg-fubuki-bg font-sans text-fubuki-text selection:bg-fubuki-gold selection:text-fubuki-bg"
 >
-    <!-- Ambient glow orbs -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <!-- Upper left glow -->
-        <div
-            class="absolute -top-32 -left-32 w-96 h-96 bg-fubuki-blue/10 rounded-full blur-[128px]"
-        ></div>
-        <!-- Middle right glow -->
-        <div
-            class="absolute top-1/2 -right-32 w-md h-112 bg-blue-600/10 rounded-full blur-[140px]"
-        ></div>
-    </div>
+    <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-fubuki-gold focus:px-4 focus:py-3 focus:font-bold focus:text-fubuki-bg"
+    >
+        Skip to content
+    </a>
 
-    <!-- Main content -->
-    <div class="relative z-10 flex flex-col min-h-screen">
+    <div class="relative z-10 flex min-h-screen flex-col">
         <Navbar />
 
-        <main class="grow max-w-5xl w-full mx-auto px-6 flex flex-col">
+        <main
+            id="main-content"
+            class="mx-auto flex w-full max-w-5xl grow scroll-mt-20 flex-col px-5 sm:px-6"
+        >
             {#key $currentPath}
-                <div
-                    in:fade={{ duration: 250, easing: cubicInOut }}
-                    class="grow flex flex-col"
-                >
+                <div class="flex grow flex-col">
                     <Router {routes} />
                 </div>
             {/key}

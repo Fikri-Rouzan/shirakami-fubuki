@@ -5,7 +5,6 @@ export interface FeatureItem {
   icon: ComponentType;
   title: string;
   description: string;
-  colorClass: string;
 }
 
 export interface CommandItem {
@@ -26,21 +25,18 @@ export const FEATURES: FeatureItem[] = [
     title: "Contextual Memory",
     description:
       "Remembers user preferences and conversation context naturally across interactions.",
-    colorClass: "text-fubuki-blue",
   },
   {
     icon: Languages,
     title: "Multi-Language Support",
     description:
       "Delivers fully localized responses in English, Indonesian, and Japanese.",
-    colorClass: "text-fubuki-gold",
   },
   {
     icon: Shield,
     title: "Privacy First",
     description:
       "Offers complete control over personal data with instant memory deletion commands.",
-    colorClass: "text-fubuki-green",
   },
 ];
 

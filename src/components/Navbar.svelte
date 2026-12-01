@@ -1,6 +1,4 @@
 <script lang="ts">
-    import { slide } from "svelte/transition";
-    import { cubicInOut } from "svelte/easing";
     import { link } from "svelte-spa-router";
     import { Menu, X, ExternalLink } from "lucide-svelte";
     import { currentPath } from "../lib/store";
@@ -18,28 +16,34 @@
     }
 </script>
 
-<header
-    class="sticky top-0 z-50 bg-fubuki-bg/80 backdrop-blur-md border-b border-fubuki-border"
->
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+<header class="sticky top-0 z-50 border-b border-fubuki-border bg-fubuki-bg">
+    <div
+        class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-6"
+    >
         <a
             href="/"
             use:link
             on:click={closeMenu}
-            class="text-fubuki-text font-extrabold text-lg tracking-tight hover:text-fubuki-blue transition-colors"
+            class="inline-flex min-h-11 items-center text-base font-extrabold tracking-tight text-fubuki-text transition-colors duration-200 hover:text-fubuki-gold motion-reduce:transition-none sm:text-lg"
         >
             {APP_CONFIG.botName}
         </a>
 
-        <!-- Desktop menu -->
-        <nav class="hidden md:flex items-center gap-8">
+        <nav
+            aria-label="Main navigation"
+            class="hidden items-center gap-6 md:flex lg:gap-8"
+        >
             {#each NAV_LINKS as nav}
                 <a
                     href={nav.href}
                     use:link
-                    class="text-sm transition-colors {$currentPath === nav.href
-                        ? 'text-fubuki-blue font-bold'
-                        : 'text-fubuki-muted font-medium hover:text-fubuki-text'}"
+                    aria-current={$currentPath === nav.href
+                        ? "page"
+                        : undefined}
+                    class="inline-flex min-h-11 items-center text-sm font-medium transition-colors duration-200 motion-reduce:transition-none {$currentPath ===
+                    nav.href
+                        ? 'text-fubuki-gold'
+                        : 'text-fubuki-muted hover:text-fubuki-text'}"
                 >
                     {nav.label}
                 </a>
@@ -47,42 +51,52 @@
 
             <a
                 href={APP_CONFIG.discordInviteUrl}
-                class="bg-fubuki-blue hover:bg-fubuki-blue-hover text-fubuki-bg font-bold text-sm px-4 py-2 rounded-lg transition-all inline-flex items-center gap-2"
+                class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-fubuki-gold px-4 py-2 text-sm font-bold text-fubuki-bg transition-[filter,transform] duration-200 hover:brightness-95 active:translate-y-px focus-visible:ring-2 focus-visible:ring-fubuki-gold motion-reduce:transition-none"
             >
                 <span>Add to Discord</span>
-                <ExternalLink size={14} />
+                <ExternalLink size={16} aria-hidden="true" />
             </a>
         </nav>
 
-        <!-- Mobile hamburger toggle button -->
         <button
+            type="button"
             on:click={toggleMenu}
-            aria-label="Toggle Menu"
-            class="md:hidden text-fubuki-muted hover:text-fubuki-text p-2 rounded-lg focus:outline-none cursor-pointer"
+            aria-label="Menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap rounded-lg text-fubuki-text transition-colors duration-200 hover:text-fubuki-gold focus-visible:ring-2 focus-visible:ring-fubuki-gold motion-reduce:transition-none md:hidden"
         >
-            {#if isMobileMenuOpen}
-                <X size={24} />
-            {:else}
-                <Menu size={24} />
-            {/if}
+            <Menu
+                size={22}
+                aria-hidden="true"
+                class={isMobileMenuOpen ? "hidden" : ""}
+            />
+            <X
+                size={22}
+                aria-hidden="true"
+                class={!isMobileMenuOpen ? "hidden" : ""}
+            />
         </button>
     </div>
 
-    <!-- Mobile menu -->
     {#if isMobileMenuOpen}
-        <div
-            transition:slide={{ duration: 250, easing: cubicInOut }}
-            class="md:hidden fixed inset-x-0 top-16 bg-fubuki-card/95 backdrop-blur-xl border-b border-fubuki-border p-6 shadow-2xl z-50 flex flex-col gap-4"
+        <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            class="fixed inset-x-0 top-16 z-50 flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto border-b border-fubuki-border bg-fubuki-bg px-5 py-4 sm:px-6 md:hidden"
         >
             {#each NAV_LINKS as nav}
                 <a
                     href={nav.href}
                     use:link
                     on:click={closeMenu}
-                    class="text-base font-semibold py-2 border-b border-fubuki-border/50 transition-colors {$currentPath ===
+                    aria-current={$currentPath === nav.href
+                        ? "page"
+                        : undefined}
+                    class="border-b border-fubuki-border py-3 text-base font-semibold transition-colors duration-200 motion-reduce:transition-none {$currentPath ===
                     nav.href
-                        ? 'text-fubuki-blue'
-                        : 'text-fubuki-text'}"
+                        ? 'text-fubuki-gold'
+                        : 'text-fubuki-text hover:text-fubuki-gold'}"
                 >
                     {nav.mobileLabel}
                 </a>
@@ -91,11 +105,11 @@
             <a
                 href={APP_CONFIG.discordInviteUrl}
                 on:click={closeMenu}
-                class="bg-fubuki-blue hover:bg-fubuki-blue-hover text-fubuki-bg font-bold text-center py-3 rounded-lg transition-colors mt-2 inline-flex items-center justify-center gap-2"
+                class="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-fubuki-gold px-4 py-3 text-center font-bold text-fubuki-bg transition-[filter,transform] duration-200 hover:brightness-95 active:translate-y-px focus-visible:ring-2 focus-visible:ring-fubuki-gold motion-reduce:transition-none"
             >
                 <span>Add to Discord</span>
-                <ExternalLink size={16} />
+                <ExternalLink size={16} aria-hidden="true" />
             </a>
-        </div>
+        </nav>
     {/if}
 </header>

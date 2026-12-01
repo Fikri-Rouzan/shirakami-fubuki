@@ -3,49 +3,58 @@
 @theme {
     --font-sans: "M PLUS Rounded 1c", sans-serif;
 
-    /* Custom palette */
-    --color-fubuki-bg: #0b101d;
-    --color-fubuki-card: #131b2e;
-    --color-fubuki-card-hover: #1c273e;
-    --color-fubuki-border: #1e293b;
-    --color-fubuki-blue: #38bdf8;
-    --color-fubuki-blue-hover: #0284c7;
-    --color-fubuki-gold: #facc15;
-    --color-fubuki-green: #4ade80;
-    --color-fubuki-text: #f8fafc;
-    --color-fubuki-muted: #94a3b8;
+    --color-fubuki-bg: oklch(17.52% 0.0283 267.4);
+    --color-fubuki-border: oklch(27.95% 0.0368 260);
+    --color-fubuki-blue: oklch(75.35% 0.139 232.7);
+    --color-fubuki-gold: oklch(86.06% 0.1731 91.9);
+    --color-fubuki-text: oklch(98.42% 0.0034 247.9);
+    --color-fubuki-muted: oklch(71.07% 0.0351 256.8);
 }
 
-/* Custom scrollbar */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-fubuki-blue-hover) var(--color-fubuki-bg);
-}
+@layer base {
+    * {
+        scrollbar-color: var(--color-fubuki-gold) var(--color-fubuki-bg);
+        scrollbar-width: thin;
+    }
 
-/* Custom elements & cursor default */
-html,
-body {
-    cursor:
-        url("/assets/cursors/default.svg") 5 5,
-        auto;
-    background-color: var(--color-fubuki-bg);
-    color: var(--color-fubuki-text);
-    font-family: var(--font-sans);
-    overflow-x: clip;
-}
+    ::-webkit-scrollbar {
+        width: 0.625rem;
+        height: 0.625rem;
+    }
 
-/* Custom cursor pointer */
-a,
-button,
-input,
-select,
-textarea,
-[role="button"],
-.cursor-pointer,
-a *,
-button *,
-[role="button"] * {
-    cursor:
-        url("/assets/cursors/pointer.svg") 18 11,
-        pointer !important;
+    ::-webkit-scrollbar-track {
+        background: var(--color-fubuki-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border: 2px solid var(--color-fubuki-bg);
+        border-radius: 999px;
+        background: var(--color-fubuki-gold);
+    }
+
+    html,
+    body {
+        overflow-x: clip;
+    }
+
+    html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply min-h-screen bg-fubuki-bg font-sans text-fubuki-text antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-fubuki-gold;
+    }
+
+    :disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    ::selection {
+        @apply bg-fubuki-gold text-fubuki-bg;
+    }
 }

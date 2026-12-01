@@ -2,21 +2,25 @@
     import { TERMS_SECTIONS } from "../lib/data";
 </script>
 
-<div class="max-w-3xl mx-auto py-12 space-y-8 text-fubuki-muted">
-    <header class="border-b border-fubuki-border pb-6">
-        <h1 class="text-3xl font-extrabold text-fubuki-text">
+<article
+    class="mx-auto w-full max-w-3xl space-y-10 py-12 text-fubuki-muted sm:space-y-12 sm:py-16"
+>
+    <header class="border-b border-fubuki-border pb-6 sm:pb-8">
+        <h1
+            class="text-balance text-3xl font-extrabold text-fubuki-text sm:text-4xl"
+        >
             Terms of Service
         </h1>
     </header>
 
-    <div class="space-y-6 text-sm leading-relaxed">
+    <div class="space-y-9 text-base leading-relaxed sm:space-y-10">
         {#each TERMS_SECTIONS as section}
-            <section class="space-y-2">
-                <h2 class="text-lg font-bold text-fubuki-text">
+            <section class="space-y-4">
+                <h2 class="text-xl font-bold text-fubuki-text sm:text-2xl">
                     {section.title}
                 </h2>
                 <p>{section.content}</p>
             </section>
         {/each}
     </div>
-</div>
+</article>
