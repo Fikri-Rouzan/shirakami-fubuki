@@ -1,5 +1,6 @@
 <script lang="ts">
     import { link } from "svelte-spa-router";
+    import { _ } from "svelte-i18n";
     import { ArrowLeft } from "lucide-svelte";
 </script>
 
@@ -8,7 +9,7 @@
 >
     <img
         src="/assets/gifs/confused.gif"
-        alt="404 Not Found"
+        alt={$_("notFound.imageAlt")}
         width="498"
         height="420"
         fetchpriority="high"
@@ -16,23 +17,23 @@
     />
 
     <div class="space-y-3">
-        <h1 class="text-5xl font-extrabold text-fubuki-gold sm:text-6xl">
+        <h1 class="text-5xl font-extrabold text-fubuki-accent sm:text-6xl">
             404
         </h1>
         <h2 class="text-xl font-bold text-fubuki-text">
-            Page Not Found, Friend!
+            {$_("notFound.title")}
         </h2>
         <p class="text-base leading-relaxed text-fubuki-muted">
-            Looks like this page doesn’t exist or has been moved.
+            {$_("notFound.description")}
         </p>
     </div>
 
     <a
         href="/"
         use:link
-        class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-fubuki-border px-5 py-3 font-semibold text-fubuki-text transition-colors duration-200 hover:border-fubuki-gold hover:text-fubuki-gold focus-visible:ring-2 focus-visible:ring-fubuki-gold motion-reduce:transition-none"
+        class="inline-flex min-h-12 items-center gap-2 rounded-xl border border-fubuki-border px-5 py-3 font-semibold text-fubuki-text transition-colors duration-200 hover:border-fubuki-accent hover:text-fubuki-accent focus-visible:ring-2 focus-visible:ring-fubuki-accent motion-reduce:transition-none"
     >
         <ArrowLeft size={18} aria-hidden="true" />
-        <span>Back to Home</span>
+        <span>{$_("notFound.back")}</span>
     </a>
 </div>

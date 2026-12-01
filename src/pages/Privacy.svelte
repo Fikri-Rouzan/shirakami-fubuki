@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { _ } from "svelte-i18n";
     import { PRIVACY_SECTIONS } from "../lib/data";
 </script>
 
@@ -9,33 +10,39 @@
         <h1
             class="text-balance text-3xl font-extrabold text-fubuki-text sm:text-4xl"
         >
-            Privacy Policy
+            {$_("privacy.title")}
         </h1>
     </header>
 
     <div class="space-y-9 text-base leading-relaxed sm:space-y-10">
-        {#each PRIVACY_SECTIONS as section}
+        {#each PRIVACY_SECTIONS as section (section.key)}
             <section class="space-y-4">
-                <h2 class="text-xl font-bold text-fubuki-text sm:text-2xl">
-                    {section.title}
+                <h2
+                    class="min-w-0 wrap-break-word text-xl font-bold text-fubuki-text sm:text-2xl"
+                >
+                    {$_("privacy." + "sections." + section.key + ".title")}
                 </h2>
 
                 {#if section.codeHighlight}
                     <p>
-                        {section.content.split(section.codeHighlight)[0]}
-                        <code class="font-mono font-bold text-fubuki-gold">
+                        {$_(`privacy.sections.${section.key}.before`)}
+                        <code class="font-mono font-bold text-fubuki-accent">
                             {section.codeHighlight}
                         </code>
-                        {section.content.split(section.codeHighlight)[1]}
+                        {$_(`privacy.sections.${section.key}.after`)}
                     </p>
                 {:else}
-                    <p>{section.content}</p>
+                    <p>{$_(`privacy.sections.${section.key}.content`)}</p>
                 {/if}
 
-                {#if section.items}
+                {#if section.itemKeys}
                     <ul class="list-outside list-disc space-y-3 pl-5">
-                        {#each section.items as item}
-                            <li>{item}</li>
+                        {#each section.itemKeys as itemKey (itemKey)}
+                            <li>
+                                {$_(
+                                    `privacy.sections.${section.key}.items.${itemKey}`,
+                                )}
+                            </li>
                         {/each}
                     </ul>
                 {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { _ } from "svelte-i18n";
     import { TERMS_SECTIONS } from "../lib/data";
 </script>
 
@@ -9,17 +10,19 @@
         <h1
             class="text-balance text-3xl font-extrabold text-fubuki-text sm:text-4xl"
         >
-            Terms of Service
+            {$_("terms.title")}
         </h1>
     </header>
 
     <div class="space-y-9 text-base leading-relaxed sm:space-y-10">
-        {#each TERMS_SECTIONS as section}
+        {#each TERMS_SECTIONS as section (section.key)}
             <section class="space-y-4">
-                <h2 class="text-xl font-bold text-fubuki-text sm:text-2xl">
-                    {section.title}
+                <h2
+                    class="min-w-0 wrap-break-word text-xl font-bold text-fubuki-text sm:text-2xl"
+                >
+                    {$_("terms." + "sections." + section.key + ".title")}
                 </h2>
-                <p>{section.content}</p>
+                <p>{$_(`terms.sections.${section.key}.content`)}</p>
             </section>
         {/each}
     </div>
