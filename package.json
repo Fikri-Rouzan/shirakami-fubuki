@@ -21,7 +21,9 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "lucide-svelte": "^1.0.1",
+    "svelte-i18n": "^4.0.1",
     "svelte-spa-router": "^5.1.1",
+    "svelte-themes": "^2.0.10",
     "tailwindcss": "^4.3.3"
   }
 }
